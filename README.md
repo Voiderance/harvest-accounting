@@ -74,7 +74,7 @@ SQLite сохраняет справочники и историю движен�
 | 2 | Реализовать экраны справочников и журнала | Voiderance | Выполнено – [Directories.tsx](frontend/src/pages/Directories.tsx), [Batches.tsx](frontend/src/pages/Batches.tsx). |
 | 3 | Подключить формы, обработку ошибок и обновление данных | Voiderance | Выполнено – [api.ts](frontend/src/api.ts), [useResource.ts](frontend/src/useResource.ts), [компоненты](frontend/src/components). |
 | 4 | Добавить сводку, диаграммы, фильтры и отчёт | Voiderance | Выполнено – [Analytics.tsx](frontend/src/pages/Analytics.tsx), [LossCharts.tsx](frontend/src/components/LossCharts.tsx). |
-| 5 | Адаптировать интерфейс и оформить элементы | Voiderance | Выполнено – [styles.css](frontend/src/styles.css), [система оформления](DESIGN.md). |
+| 5 | Адаптировать интерфейс и оформить элементы | Voiderance | Выполнено – [styles.css](frontend/src/styles.css). |
 | 6 | Реализовать API для справочников, партий и операций | Sashaogurtsov13 | Выполнено – [views.py](backend/harvest/views.py), [urls.py](backend/harvest/urls.py). |
 | 7 | Добавить валидацию и правила учёта | Sashaogurtsov13 | Выполнено – [validation.py](backend/harvest/validation.py), [services.py](backend/harvest/services.py). |
 | 8 | Реализовать аналитику, сортировку и CSV | Sashaogurtsov13 | Выполнено – [services.py](backend/harvest/services.py), [exports.py](backend/harvest/exports.py). |
@@ -258,7 +258,6 @@ npm.cmd --prefix frontend run build
 | `backend/harvest/management/commands/seed_demo.py` | Демонстрационные записи. |
 | `backend/harvest/tests.py`, `tests_models.py`, `test_seed_demo.py` | Автоматические проверки. |
 | `docs/` | API, ERD и распределение работы команды. |
-| `DESIGN.md` | Палитра и принципы оформления. |
 
 ## Границы проекта
 
