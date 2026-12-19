@@ -57,7 +57,7 @@ API-клиент отправляет JSON через fetch, получает CS
 [api.ts](../frontend/src/api.ts), [types.ts](../frontend/src/types.ts),
 [useResource.ts](../frontend/src/useResource.ts),
 [pages](../frontend/src/pages), [components](../frontend/src/components),
-[styles.css](../frontend/src/styles.css), [DESIGN.md](../DESIGN.md).
+[styles.css](../frontend/src/styles.css).
 
 ## Sashaogurtsov13 – бэкенд
 
