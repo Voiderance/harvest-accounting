@@ -6,8 +6,7 @@
 
 ![Главная страница: показатели хозяйства и структура потерь](docs/screenshots/01-dashboard.jpg)
 
-[Все экраны](docs/screenshots.md) · [Документация](docs/README.md) · [Кто за что отвечал](docs/development.md) · [Показ преподавателю](docs/demonstration.md)
-
+[Все экраны](docs/screenshots.md) · [Документация](docs/README.md) · [Кто за что отвечал](docs/development.md) · 
 ## Паспорт проекта
 
 | Параметр | Описание |
