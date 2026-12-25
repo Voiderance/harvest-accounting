@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="DFD • контекстная диаграмма" id="dfd-context">
+    <mxGraphModel dx="1280" dy="800" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1280" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="E1&#10;Пользователь" style="rounded=0;fillColor=#fff8e4;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="60" y="325" width="250" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="0&#10;Учёт урожая&#10;и потерь" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="890" y="300" width="330" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="F1: справочники, параметры партий,&#10;операции и команды исправления" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="355" as="sourcePoint" />
+            <mxPoint x="890" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="F2: условия отбора и запросы просмотра" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="435" as="sourcePoint" />
+            <mxPoint x="890" y="435" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="F3: подтверждение изменения / сообщение об ошибке" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="300" as="sourcePoint" />
+            <mxPoint x="190" y="325" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1020" y="180" />
+              <mxPoint x="190" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="F4: справочники, партии, история и остатки" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="480" as="sourcePoint" />
+            <mxPoint x="230" y="465" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="980" y="580" />
+              <mxPoint x="230" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="F5: сводка, диаграммы, отчёт и CSV" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1120" y="480" as="sourcePoint" />
+            <mxPoint x="130" y="465" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1120" y="690" />
+              <mxPoint x="130" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

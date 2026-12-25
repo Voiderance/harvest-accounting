@@ -1,0 +1,30 @@
+erDiagram
+    harvest_crop ||--o{ harvest_harvestbatch : crop_id
+    harvest_storagelocation ||--o{ harvest_harvestbatch : storage_id
+    harvest_harvestbatch ||--o{ harvest_movement : batch_id
+    harvest_crop {
+        integer id PK
+        string name UK
+    }
+    harvest_storagelocation {
+        integer id PK
+        string name UK
+        string note
+    }
+    harvest_harvestbatch {
+        integer id PK
+        integer crop_id FK
+        integer storage_id FK
+        date harvest_date
+        decimal initial_quantity
+        decimal unit_cost
+    }
+    harvest_movement {
+        integer id PK
+        integer batch_id FK
+        string operation_type
+        decimal quantity
+        date operation_date
+        string loss_reason
+        string comment
+    }

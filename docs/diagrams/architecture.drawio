@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="Архитектура приложения" id="architecture">
+    <mxGraphModel dx="1200" dy="1130" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1200" pageHeight="1130">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="Экраны и формы&#10;Router • таблицы&#10;показатели • Recharts" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="90" y="225" width="440" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="Клиент API&#10;fetch • JSON • CSRF&#10;обновление данных экрана" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="670" y="225" width="440" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="действие" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="297" as="sourcePoint" />
+            <mxPoint x="670" y="297" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n4" value="Vite • 127.0.0.1:5173&#10;Frontend и прокси /api/&#10;Node.js — инструменты сборки" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="60" y="535" width="450" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Django • 127.0.0.1:8000&#10;urls → views → validation&#10;services → ORM / exports" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="690" y="535" width="450" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="страницы, ресурсы&#10;запросы /api/" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="410" as="sourcePoint" />
+            <mxPoint x="285" y="535" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="HTTP /api/" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="580" as="sourcePoint" />
+            <mxPoint x="690" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="JSON или CSV" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="665" as="sourcePoint" />
+            <mxPoint x="510" y="665" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n9" value="SQLite • db.sqlite3&#10;Crop • StorageLocation&#10;HarvestBatch • Movement" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="690" y="870" width="450" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="ORM / SQL" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="825" y="705" as="sourcePoint" />
+            <mxPoint x="825" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="записи" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="870" as="sourcePoint" />
+            <mxPoint x="1010" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

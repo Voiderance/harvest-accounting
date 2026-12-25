@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="ER • модель данных" id="er">
+    <mxGraphModel dx="1100" dy="1480" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1100" pageHeight="1480">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="Crop&#10;harvest_crop&#10;PK id BigAutoField&#10;UK name varchar(120)" style="rounded=1;align=left;spacingLeft=12;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="50" y="160" width="435" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="StorageLocation&#10;harvest_storagelocation&#10;PK id BigAutoField&#10;UK name varchar(120)&#10; note text ≤ 800" style="rounded=1;align=left;spacingLeft=12;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="615" y="160" width="435" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="HarvestBatch&#10;harvest_harvestbatch&#10;PK id BigAutoField&#10;FK crop_id → Crop&#10;FK storage_id → StorageLocation&#10; harvest_date date, index&#10; initial_quantity Decimal(12,2)&#10; unit_cost Decimal(12,2)" style="rounded=1;align=left;spacingLeft=12;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="280" y="525" width="540" height="292" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="Movement&#10;harvest_movement&#10;PK id BigAutoField&#10;FK batch_id → HarvestBatch&#10; operation_type sale | loss&#10; quantity Decimal(12,2)&#10; operation_date date&#10; loss_reason nullable, varchar(8)&#10; comment text ≤ 800" style="rounded=1;align=left;spacingLeft=12;whiteSpace=wrap;html=0;fontSize=16;fontColor=#20362a;strokeColor=#678273;fillColor=#ffffff" vertex="1" parent="1">
+          <mxGeometry x="280" y="1030" width="540" height="324" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="crop_id • PROTECT" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="267" y="324" as="sourcePoint" />
+            <mxPoint x="430" y="525" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="267" y="425" />
+              <mxPoint x="430" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="storage_id • PROTECT" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="832" y="356" as="sourcePoint" />
+            <mxPoint x="680" y="525" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="832" y="425" />
+              <mxPoint x="680" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="batch_id • PROTECT&#10;1 → 0..N" style="edgeStyle=none;html=0;endArrow=classic;strokeColor=#678273;fontSize=14;labelBackgroundColor=#f6f5ee" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="817" as="sourcePoint" />
+            <mxPoint x="550" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

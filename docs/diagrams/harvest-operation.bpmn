@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Harvest" targetNamespace="https://github.com/Voiderance/harvest-accounting">
+  <bpmn:process id="Process_Harvest" name="Регистрация продажи или потери" isExecutable="false">
+    <bpmn:documentation>Аналитическая модель реализованного сценария. Ошибки полей и перерасход ведут к исправлению без записи. Отмена формы завершает взаимодействие без изменения данных; эта альтернатива вне показанного сценария.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_Main">
+      <bpmn:lane id="Lane_User" name="Пользователь">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Select</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Enter</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Correct</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Overdraw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>View</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_App" name="Приложение">
+        <bpmn:flowNodeRef>Validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Balance</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Enough</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reload</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Нужен расход">
+      <bpmn:outgoing>F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Select" name="Выбрать партию и тип расхода">
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Enter" name="Ввести дату, массу, причину для потери">
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Validate" name="Проверить поля, причину и дату">
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Valid" name="Ввод верен?">
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Correct" name="Исправить ввод по сообщению">
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Balance" name="В транзакции получить текущий остаток">
+      <bpmn:incoming>F07</bpmn:incoming>
+      <bpmn:outgoing>F08</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Enough" name="Массы хватает?">
+      <bpmn:incoming>F08</bpmn:incoming>
+      <bpmn:outgoing>F09</bpmn:outgoing>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Overdraw" name="Исправить массу по сообщению">
+      <bpmn:incoming>F09</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Save" name="Сохранить операцию и завершить транзакцию">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Reload" name="Получить обновлённые показатели карточки">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="View" name="Увидеть историю и новый остаток">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End" name="Расход учтён">
+      <bpmn:incoming>F14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Start" targetRef="Select" />
+    <bpmn:sequenceFlow id="F02" sourceRef="Select" targetRef="Enter" />
+    <bpmn:sequenceFlow id="F03" sourceRef="Enter" targetRef="Validate" name="JSON + CSRF" />
+    <bpmn:sequenceFlow id="F04" sourceRef="Validate" targetRef="Valid" />
+    <bpmn:sequenceFlow id="F05" sourceRef="Valid" targetRef="Correct" name="Нет: ошибка полей">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="text/plain">not validInput</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F06" sourceRef="Correct" targetRef="Enter" />
+    <bpmn:sequenceFlow id="F07" sourceRef="Valid" targetRef="Balance" name="Да">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="text/plain">validInput</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F08" sourceRef="Balance" targetRef="Enough" />
+    <bpmn:sequenceFlow id="F09" sourceRef="Enough" targetRef="Overdraw" name="Нет: отказ без записи">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="text/plain">not enoughQuantity</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F10" sourceRef="Overdraw" targetRef="Enter" name="исправить" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Enough" targetRef="Save" name="Да">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="text/plain">enoughQuantity</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F12" sourceRef="Save" targetRef="Reload" name="успех" />
+    <bpmn:sequenceFlow id="F13" sourceRef="Reload" targetRef="View" name="JSON: история и итоги" />
+    <bpmn:sequenceFlow id="F14" sourceRef="View" targetRef="End" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration_Harvest">
+    <bpmn:participant id="Participant_Harvest" name="Учёт расхода продукции" processRef="Process_Harvest" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram_Harvest">
+    <bpmndi:BPMNPlane id="Plane_Harvest" bpmnElement="Collaboration_Harvest">
+      <bpmndi:BPMNShape id="Shape_Participant_Harvest" bpmnElement="Participant_Harvest" isHorizontal="false">
+        <dc:Bounds x="30" y="140" width="1140" height="1290" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_User" bpmnElement="Lane_User" isHorizontal="false">
+        <dc:Bounds x="30" y="205" width="570" height="1225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_App" bpmnElement="Lane_App" isHorizontal="false">
+        <dc:Bounds x="600" y="205" width="570" height="1225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start">
+        <dc:Bounds x="291" y="266" width="38" height="38" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Select" bpmnElement="Select">
+        <dc:Bounds x="175" y="370" width="270" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Enter" bpmnElement="Enter">
+        <dc:Bounds x="175" y="520" width="270" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Validate" bpmnElement="Validate">
+        <dc:Bounds x="745" y="520" width="270" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Valid" bpmnElement="Valid">
+        <dc:Bounds x="852" y="642" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Correct" bpmnElement="Correct">
+        <dc:Bounds x="175" y="630" width="270" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Balance" bpmnElement="Balance">
+        <dc:Bounds x="745" y="790" width="270" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Enough" bpmnElement="Enough">
+        <dc:Bounds x="852" y="932" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Overdraw" bpmnElement="Overdraw">
+        <dc:Bounds x="175" y="918" width="270" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Save" bpmnElement="Save">
+        <dc:Bounds x="745" y="1080" width="270" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Reload" bpmnElement="Reload">
+        <dc:Bounds x="745" y="1235" width="270" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_View" bpmnElement="View">
+        <dc:Bounds x="175" y="1235" width="270" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End" bpmnElement="End">
+        <dc:Bounds x="291" y="1361" width="38" height="38" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F01" bpmnElement="F01">
+        <di:waypoint x="310" y="304" />
+        <di:waypoint x="310" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F02" bpmnElement="F02">
+        <di:waypoint x="310" y="454" />
+        <di:waypoint x="310" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F03" bpmnElement="F03">
+        <di:waypoint x="445" y="562" />
+        <di:waypoint x="745" y="562" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F04" bpmnElement="F04">
+        <di:waypoint x="880" y="604" />
+        <di:waypoint x="880" y="642" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F05" bpmnElement="F05">
+        <di:waypoint x="852" y="670" />
+        <di:waypoint x="445" y="670" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F06" bpmnElement="F06">
+        <di:waypoint x="175" y="672" />
+        <di:waypoint x="105" y="672" />
+        <di:waypoint x="105" y="562" />
+        <di:waypoint x="175" y="562" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F07" bpmnElement="F07">
+        <di:waypoint x="880" y="698" />
+        <di:waypoint x="880" y="790" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F08" bpmnElement="F08">
+        <di:waypoint x="880" y="874" />
+        <di:waypoint x="880" y="932" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F09" bpmnElement="F09">
+        <di:waypoint x="852" y="960" />
+        <di:waypoint x="445" y="960" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F10" bpmnElement="F10">
+        <di:waypoint x="175" y="960" />
+        <di:waypoint x="65" y="960" />
+        <di:waypoint x="65" y="490" />
+        <di:waypoint x="310" y="490" />
+        <di:waypoint x="310" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F11" bpmnElement="F11">
+        <di:waypoint x="880" y="988" />
+        <di:waypoint x="880" y="1080" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F12" bpmnElement="F12">
+        <di:waypoint x="880" y="1164" />
+        <di:waypoint x="880" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F13" bpmnElement="F13">
+        <di:waypoint x="745" y="1277" />
+        <di:waypoint x="445" y="1277" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F14" bpmnElement="F14">
+        <di:waypoint x="310" y="1319" />
+        <di:waypoint x="310" y="1361" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
